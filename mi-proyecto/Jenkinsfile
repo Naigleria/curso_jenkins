@@ -23,7 +23,6 @@ pipeline{
             steps {
                 dir('mi-proyecto') {
                     echo 'Simulando un despliegue...'
-                    sh 'mvn deploy'
                 }
             }
         }
