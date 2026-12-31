@@ -11,15 +11,20 @@ pipeline{
                 }
             }
         }
-        stage('Test'){
-            steps{
-                sh 'mvn test'
+        stage('Test') {
+            steps {
+                dir('mi-proyecto') {
+                    sh 'mvn test'
+                }
             }
         }
-        stage('Deploy'){
-            steps{
-                echo 'Simulando un despliegue...'
-                sh 'mvn deploy'
+
+        stage('Deploy') {
+            steps {
+                dir('mi-proyecto') {
+                    echo 'Simulando un despliegue...'
+                    sh 'mvn deploy'
+                }
             }
         }
     }
